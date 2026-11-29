@@ -1,89 +1,83 @@
-# OS-Assignment2
+# OS Assignment 2
 
-Lab 5 examples for CSE233 (Operating Systems): creating processes with `fork()`, plus the jobs of the linker and the loader, written in C.
+CSE233 Operating Systems - Assignment 2 (Basic forks and C style development)
 
-## Description
+This repo has the code examples from Lab 5. There are 4 C files, a makefile to compile them, and answers.txt where I explained each example and answered the linker and loader questions.
 
-The repository holds the C programs from Lab 5, a Makefile that builds them, and `answers.txt`, which explains every example and the jobs of the linker and the loader.
+## Files
 
-| File | What it does |
-|------|--------------|
-| `process_creation.c` | Creates a child process with `fork()`. Parent and child each print their PID |
-| `file1.c` | Defines the `hello()` function |
-| `file2.c` | Declares `hello()` and calls it from `main()`. Shows how the linker joins files |
-| `simple_program.c` | Prints one line. Used with `ldd` to show the shared libraries the loader loads |
-| `Makefile` | Builds, runs and cleans all programs |
-| `answers.txt` | Assignment answers |
-| `LICENSE` | MIT License |
+- process_creation.c : fork() example, the parent and the child each print their PID
+- file1.c : has the hello() function
+- file2.c : main() that calls hello() from file1.c
+- simple_program.c : prints one line, I used it with ldd
+- Makefile : compiles everything
+- answers.txt : my answers
+- LICENSE : MIT license
 
 ## Installation
 
-You need Linux (e.g. Ubuntu) with GCC and Make:
+You need gcc and make. I used Ubuntu:
 
-```bash
+```
 sudo apt install gcc make
 ```
 
-Clone the repository:
+Then clone the repo:
 
-```bash
+```
 git clone https://github.com/karimanany11/OS-Assignment2.git
 cd OS-Assignment2
 ```
 
 ## Usage
 
-Build all programs:
+To compile all programs:
 
-```bash
+```
 make
 ```
 
-Run all programs, and `ldd` on `simple_program`:
+To run them (it also runs ldd on simple_program):
 
-```bash
+```
 make run
 ```
 
-Or run each one by hand:
+To delete the compiled files:
 
-```bash
-./process_creation
-./output_program
-./simple_program
-ldd ./simple_program
 ```
-
-Delete the compiled programs:
-
-```bash
 make clean
 ```
 
-Expected output:
+You can also compile each one by hand:
 
 ```
-This is the parent process. PID: 294
-This is the child process. PID: 295
-Hello from file1!
-This is a simple program.
+gcc process_creation.c -o process_creation
+./process_creation
+
+gcc file1.c file2.c -o output_program
+./output_program
+
+gcc simple_program.c -o simple_program
+./simple_program
+ldd simple_program
 ```
 
-## Process commands (Lab 5, exercises 2–4)
+## Lab 5 commands (exercises 2 to 4)
 
-```bash
-sleep 300 &              # start a process in the background
-jobs                     # list background jobs
-ps aux | grep sleep      # find its PID
-kill -STOP <PID>         # pause it
-kill -CONT <PID>         # resume it
-kill <PID>               # stop it
+```
+sleep 300 &
+jobs
+ps aux | grep sleep
+kill -STOP <PID>
+kill -CONT <PID>
+kill <PID>
 ```
 
 ## Author
 
-Karim Shaban Eid — CSE233 Operating Systems
+Karim Shaban Eid
 
 ## License
 
-[MIT](LICENSE)
+MIT, see the LICENSE file.
