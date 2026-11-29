@@ -1,6 +1,6 @@
 CSE233 - Operating Systems
 Assignment 2: Basic Forks and C Style Development
-Name: Youssef Abdallah
+Name: Karim Shaban Eid
 
 ==================================================================
 PART 1: THE CODE EXAMPLES FROM LAB 5 AND WHAT EACH ONE DOES

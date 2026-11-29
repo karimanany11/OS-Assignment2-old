@@ -82,7 +82,7 @@ kill <PID>               # stop it
 
 ## Author
 
-Youssef Abdallah — CSE233 Operating Systems
+Karim Shaban Eid — CSE233 Operating Systems
 
 ## License
 
