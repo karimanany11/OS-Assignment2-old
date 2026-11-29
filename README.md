@@ -1,56 +1,22 @@
-# OS Assignment 2
+# OS-Assignment2
 
-CSE233 Operating Systems - Assignment 2 (Basic forks and C style development)
-
-This repo has the code examples from Lab 5. There are 4 C files, a makefile to compile them, and answers.txt where I explained each example and answered the linker and loader questions.
-
-## Files
-
-- process_creation.c : fork() example, the parent and the child each print their PID
-- file1.c : has the hello() function
-- file2.c : main() that calls hello() from file1.c
-- simple_program.c : prints one line, I used it with ldd
-- Makefile : compiles everything
-- answers.txt : my answers
-- LICENSE : MIT license
+## Description
+OS assignment about process creation with fork(), managing processes from the terminal, and what the linker and loader do. It has the C examples from Lab 5 and a makefile to build them.
 
 ## Installation
-
-You need gcc and make. I used Ubuntu:
-
+You need GCC and make on Ubuntu Linux:
 ```
 sudo apt install gcc make
 ```
 
-Then clone the repo:
-
-```
-git clone https://github.com/karimanany11/OS-Assignment2.git
-cd OS-Assignment2
-```
-
 ## Usage
-
-To compile all programs:
-
+Compile everything with the makefile:
 ```
 make
-```
-
-To run them (it also runs ldd on simple_program):
-
-```
 make run
-```
-
-To delete the compiled files:
-
-```
 make clean
 ```
-
-You can also compile each one by hand:
-
+Or compile and run each program by hand:
 ```
 gcc process_creation.c -o process_creation
 ./process_creation
@@ -63,21 +29,14 @@ gcc simple_program.c -o simple_program
 ldd simple_program
 ```
 
-## Lab 5 commands (exercises 2 to 4)
-
-```
-sleep 300 &
-jobs
-ps aux | grep sleep
-kill -STOP <PID>
-kill -CONT <PID>
-kill <PID>
-```
-
-## Author
-
-Karim Shaban Eid
+## Project Structure
+1. process_creation.c -- creates a child process using fork()
+2. file1.c -- has the hello() function
+3. file2.c -- declares hello() and calls it from main
+4. simple_program.c -- simple program used with ldd
+5. Makefile -- builds, runs and cleans the programs
+6. answers.txt -- my answers for the assignment
+7. LICENSE -- license text
 
 ## License
-
-MIT, see the LICENSE file.
+MIT License
