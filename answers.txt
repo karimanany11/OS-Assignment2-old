@@ -58,7 +58,7 @@ ps aux shows all running processes and grep sleep keeps only the lines
 with "sleep" so I can see its PID. kill <PID> sends SIGTERM to the
 process so it ends. When I run ps aux | grep sleep again the sleep
 process is not there anymore (only the grep line shows).
-In my run the PID of sleep was 7543, so I used kill 7543.
+My sleep had PID 7543 so I used kill 7543.
 
 
 Example 4 - pausing and resuming
@@ -69,8 +69,8 @@ kill -CONT <PID>
 kill -STOP sends SIGSTOP, the process is paused (state T in ps) but it is
 still there with the same PID. kill -CONT sends SIGCONT and it continues
 from where it stopped.
-In my run (PID 7565), jobs showed "Stopped" after kill -STOP 7565 and
-"Running" again after kill -CONT 7565.
+I tried it on sleep (PID 7565), after kill -STOP jobs showed Stopped and
+after kill -CONT it showed Running again.
 
 
 Example 5 - linker (file1.c and file2.c)
@@ -100,9 +100,9 @@ gcc file1.c file2.c -o output_program
 Output: Hello from file1!
 
 For the task (modify a file and recompile):
-- I changed the message in file1.c to "Hello from file1 (modified)!"
-  (using sed), recompiled, and the new message was printed even though
-  file2.c didn't change.
+- I changed the message in file1.c to "Hello from file1 (modified)!" and
+  recompiled, the new message was printed even though file2.c didn't
+  change.
 - I tried compiling file2.c alone (gcc file2.c -o output_program) and it
   gave a linker error: undefined reference to `hello'
   because hello() is not defined anywhere.
@@ -183,5 +183,4 @@ make clean  deletes the compiled files
 5) Screenshots
 --------------
 
-The screenshots of me compiling and running all the programs are in
-the screenshots/ folder of the repository.
+The screenshots are in the screenshots folder.
